@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dakshina’s Adventure Academy – Grade 4</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8ec;--card:#fff;--ink:#27304a;--mut:#6a7189;--line:#eadfc8;--pri:#5b5bd6;--m:#ef6a4c;--e:#2d9cdb;--s:#2fa36b;--h:#d9902f;--g:#8a5bd6;--l:#e0568a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1d2b;--card:#26293c;--ink:#f1f1f7;--mut:#a5aac4;--line:#3a3e57}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",Verdana,sans-serif;padding-bottom:90px}
+main{max-width:920px;margin:auto;padding:16px}
+h1,h2,h3{font-family:"Chalkboard SE","Comic Sans MS","Trebuchet MS",sans-serif;margin:.2em 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;background:var(--pri);color:#fff;cursor:pointer;margin:4px 4px 4px 0;min-height:48px}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}button[disabled]{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+button:active{transform:scale(.97)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;color:var(--mut);font-size:11px;padding:6px 3px;min-height:52px;margin:0}
+nav button.on{color:var(--pri)}nav span{display:block;font-size:22px}
+.bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--pri));border-radius:9px;transition:width .6s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.opt.sel{border-color:var(--pri);background:rgba(91,91,214,.15)}.opt.ok{border-color:var(--s);background:rgba(47,163,107,.2)}.opt.bad{border-color:var(--l);background:rgba(224,86,138,.2)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line);font-size:13px}
+.warn{background:#fff3c4;color:#5a4500;border-radius:12px;padding:8px 12px;font-size:14px}
+.flip{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;cursor:pointer;animation:pop .3s}
+@keyframes pop{from{transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input,select{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.chat p{margin:6px 0;padding:8px 12px;border-radius:14px;max-width:85%}.u{background:var(--pri);color:#fff;margin-left:auto!important}.b{background:var(--line)}
+
+.hero{background:linear-gradient(135deg,#6657d9,#a35be8 55%,#f06c9b);color:white;border:0;position:relative;overflow:hidden}
+.hero:after{content:"✨";position:absolute;right:20px;top:8px;font-size:76px;opacity:.28;transform:rotate(18deg)}
+.hero h1{font-size:clamp(27px,6vw,38px)}
+.world{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--card);min-height:118px}
+.world.locked{opacity:.55;filter:grayscale(.7)}
+.world .emoji{font-size:34px}
+.reward{display:inline-flex;align-items:center;gap:5px;background:#fff0b8;color:#664600;border-radius:99px;padding:5px 10px;margin:3px;font-weight:700}
+.mission{background:linear-gradient(120deg,#fff1c9,#ffe0ec);color:#53344a;border:0}
+.pulse{animation:pulse 1.7s infinite}
+@keyframes pulse{50%{transform:translateY(-3px);box-shadow:0 8px 20px #8a5bd633}}
+.sparkle{font-size:24px;letter-spacing:5px}
+.bigbtn{font-size:19px;padding:16px 18px}
+.health{font-size:24px;letter-spacing:5px}
+
+/* Adventure Academy visual upgrade: vivid full-page scenery, richer cards and tactile feedback */
+:root{
+ --bg:#f5efff;--card:#ffffff;--ink:#24284b;--mut:#626b91;--line:#ded8ff;
+ --pri:#6254e7;--m:#ff795e;--e:#28a9d5;--s:#27ae83;--h:#efa936;--g:#9560df;--l:#e45d9d;
+}
+html{background:#f5efff}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,190,216,.72) 0,transparent 28%),
+  radial-gradient(ellipse at 92% 12%,rgba(162,218,255,.72) 0,transparent 30%),
+  radial-gradient(ellipse at 80% 82%,rgba(196,174,255,.58) 0,transparent 32%),
+  radial-gradient(ellipse at 12% 88%,rgba(255,224,157,.55) 0,transparent 27%),
+  linear-gradient(145deg,#fff4e9 0%,#f3efff 48%,#eaf8ff 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;
+ background-image:radial-gradient(#9b8be8 1.2px,transparent 1.2px);
+ background-size:27px 27px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+main{position:relative;z-index:1}
+.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(250,248,255,.94));
+ border:1px solid rgba(157,145,226,.35);
+ border-radius:23px;
+ box-shadow:0 8px 22px rgba(83,72,155,.09),0 2px 5px rgba(83,72,155,.05);
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{box-shadow:0 13px 28px rgba(83,72,155,.15);border-color:rgba(117,101,222,.55)}
+.hero{
+ background:linear-gradient(120deg,#5849d9 0%,#8652e5 43%,#d64da5 100%);
+ box-shadow:0 14px 30px rgba(113,75,206,.25);
+}
+.hero:before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.13) 48%,transparent 58%);transform:translateX(-55%);animation:heroShine 8s ease-in-out infinite}
+@keyframes heroShine{0%,35%{transform:translateX(-55%)}75%,100%{transform:translateX(55%)}}
+.world{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#fff 0%,#f7f4ff 100%);
+ border:1px solid rgba(144,128,220,.38);
+ box-shadow:0 5px 14px rgba(82,73,150,.08);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.world:nth-child(6n+1){background:linear-gradient(135deg,#fff0d9,#fff)}
+.world:nth-child(6n+2){background:linear-gradient(135deg,#e6f7ff,#fff)}
+.world:nth-child(6n+3){background:linear-gradient(135deg,#f2eaff,#fff)}
+.world:nth-child(6n+4){background:linear-gradient(135deg,#e6fff3,#fff)}
+.world:nth-child(6n+5){background:linear-gradient(135deg,#ffeaf3,#fff)}
+.world:nth-child(6n){background:linear-gradient(135deg,#fff8d9,#fff)}
+.world:not(.locked):hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 12px 22px rgba(82,73,150,.16)}
+.world .emoji{display:inline-block;filter:drop-shadow(0 3px 3px rgba(50,40,90,.15));animation:buddyFloat 3.4s ease-in-out infinite}
+@keyframes buddyFloat{50%{transform:translateY(-5px) rotate(4deg)}}
+button{
+ background:linear-gradient(135deg,#6558e8,#8c50dc);
+ box-shadow:0 4px 10px rgba(92,78,207,.18);
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+button:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 7px 15px rgba(92,78,207,.24)}
+button.alt{background:rgba(255,255,255,.72);box-shadow:none}
+.opt{background:linear-gradient(110deg,#fff,#f8f6ff);box-shadow:none}
+.opt:hover:not(:disabled){border-color:#8c7be9;background:#f2efff}
+.opt.sel{background:linear-gradient(110deg,#eeeaff,#f9f2ff)}
+.opt.ok{background:linear-gradient(110deg,#e3fff1,#f5fff9)}
+.opt.bad{background:linear-gradient(110deg,#fff0f4,#fff8fa)}
+.mission{background:linear-gradient(120deg,#fff0b9,#ffd9e9 55%,#e9ddff);box-shadow:0 8px 20px rgba(219,126,164,.13)}
+.reward{box-shadow:0 3px 9px rgba(160,112,20,.12)}
+.bar{background:#e6e0fb}
+.bar i{background:linear-gradient(90deg,#34c5a0,#5d83ee,#b35de4)}
+nav{
+ background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+ border-top:1px solid rgba(147,133,219,.35);
+ box-shadow:0 -7px 24px rgba(73,62,137,.08);
+}
+nav button.on{color:#6558e8}
+nav button.on span{filter:drop-shadow(0 2px 4px rgba(101,88,232,.35));transform:translateY(-2px)}
+.tag{background:linear-gradient(90deg,#eeeaff,#ffe9f2);color:#51449d}
+.warn{background:linear-gradient(110deg,#fff1c9,#ffe8e1);color:#654500}
+input,select{background:rgba(255,255,255,.95);border-color:#dcd5fa}
+.chat .b{background:linear-gradient(120deg,#f1edff,#eaf7ff)}
+@media(hover:none){.card:hover,.world:not(.locked):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero:before,.world .emoji{animation:none}}
+
+
+/* Mobile and iPad readability correction.
+   Keep the existing desktop design unchanged. */
+@media screen and (max-width: 820px) {
+  :root {
+    color-scheme: light;
+    --bg: #f5efff;
+    --card: #ffffff;
+    --ink: #202544;
+    --mut: #4b5578;
+    --line: #d5cdef;
+  }
+
+  html, body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    color: #202544;
+    font-weight: 500;
+  }
+
+  main, main p, main li, main label, main small,
+  main .tag, main .chat .b {
+    color: #202544;
+  }
+
+  main p, main li, main label {
+    font-weight: 500;
+  }
+
+  main .card,
+  main .world,
+  main .opt,
+  main input,
+  main select,
+  main textarea {
+    color: #202544;
+  }
+
+  main .card {
+    background: #ffffff;
+  }
+
+  main .world {
+    background: #ffffff;
+  }
+
+  main .world:nth-child(6n+1),
+  main .world:nth-child(6n+2),
+  main .world:nth-child(6n+3),
+  main .world:nth-child(6n+4),
+  main .world:nth-child(6n+5),
+  main .world:nth-child(6n) {
+    background: #ffffff;
+  }
+
+  main .opt {
+    background: #ffffff;
+    border-color: #c9c1e8;
+  }
+
+  main .tag {
+    background: #eeeaff;
+    color: #40357f;
+    font-weight: 600;
+  }
+
+  nav {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  nav button {
+    color: #3f496d;
+    font-weight: 600;
+  }
+
+  nav button.on {
+    color: #5143cf;
+  }
+
+  button.alt {
+    background: #ffffff;
+    color: #202544;
+  }
+
+  input, select {
+    background: #ffffff;
+    color: #202544;
+  }
+}
+
+</style></head><body><main id="app"></main>
+<nav id="nav"></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Firebase connection for Dakshina's Adventure Academy
+const firebaseConfig = {
+  apiKey: "AIzaSyBpPGjP8BeEDW8d3MWmKJKms8x1RJVfYQo",
+  authDomain: "dakshina-adventure-academy.firebaseapp.com",
+  projectId: "dakshina-adventure-academy",
+  storageBucket: "dakshina-adventure-academy.firebasestorage.app",
+  messagingSenderId: "292224142303",
+  appId: "1:292224142303:web:06d3ef8845ae277042926a",
+  measurementId: "G-YQ4152VYHV"
+};
+firebase.initializeApp(firebaseConfig);
+const fbAuth = firebase.auth();
+const fbDb = firebase.firestore();
+let cloudUser = null, cloudReady = false, cloudWriteTimer = null;
+let cloudStatus = 'Not signed in';
+
+const SUBJ={Maths:['🔢','--m'],English:['📖','--e'],Science:['🔬','--s'], 'Indian SST':['🇮🇳','--g'], 'Moral, Social & Cultural Studies':['🤝','--h'], Arabic:['🕌','--l'], EVS:['🌿','--s'],French:['🥐','--h'],GK:['🌍','--g'],Reasoning:['🧩','--l']};
+const q=(t,o,a,x)=>({t,o,a,x});
+// Maths: actual 13 chapter names from the textbook contents page; lesson text is additional AI-written practice.
+const M=[
+["Place Value","Each digit has a value set by its place: ones, tens, hundreds, thousands.","In 4,365 the 3 is in the hundreds place, so it is worth 300.",[q("Value of 7 in 7,408?",["7","70","7,000"],2,"7 is in the thousands place."),q("Which is greatest?",["5,420","5,240","4,950"],0,"Compare thousands first, then hundreds.")],"Digit value = digit × place","What is place value?","Position of a digit decides its worth."],
+["Addition and Subtraction","Line digits up by place. Start at the ones. Carry or borrow when needed.","456 + 278: 6+8=14 (write 4, carry 1), 5+7+1=13 (write 3, carry 1), 4+2+1=7 → 734.",[q("345 + 289 = ?",["624","634","534"],1,"5+9=14, 4+8+1=13, 3+2+1=6 → 634."),q("900 − 478 = ?",["422","522","432"],0,"Borrow across the zeros: 900−478=422.")],"Check subtraction by adding back","How can you check a subtraction?","Add the answer to the smaller number."],
+["Multiplication","Multiplication is repeated addition. Split big numbers into tens and ones.","23 × 4 = 20×4 + 3×4 = 80 + 12 = 92.",[q("12 × 5 = ?",["50","60","65"],1,"10×5=50 and 2×5=10, so 60."),q("8 rows of 7 chairs. How many chairs?",["54","56","15"],1,"8 × 7 = 56.")],"a × b = b × a","3 × 4 is the same as…?","4 × 3 (order does not matter)."],
+["Division","Division shares or groups equally. Dividend ÷ divisor = quotient.","56 ÷ 7 = 8 because 7 × 8 = 56.",[q("72 ÷ 9 = ?",["7","8","9"],1,"9 × 8 = 72."),q("25 ÷ 4 leaves what remainder?",["0","1","2"],1,"4×6=24, and 25−24=1.")],"Dividend = divisor × quotient + remainder","Division is the opposite of…?","Multiplication."],
+["Factors","Factors are numbers that divide a number exactly.","Factors of 12: 1, 2, 3, 4, 6, 12.",[q("Which is a factor of 18?",["4","6","5"],1,"18 ÷ 6 = 3 exactly."),q("How many factors does 10 have?",["2","3","4"],2,"1, 2, 5, 10.")],"1 and the number itself are always factors","Is 1 a factor of every number?","Yes."],
+["Multiples","Multiples are the numbers in a times table.","Multiples of 4: 4, 8, 12, 16, 20…",[q("Which is a multiple of 7?",["21","27","17"],0,"7 × 3 = 21."),q("5th multiple of 3?",["12","15","18"],1,"3 × 5 = 15.")],"Multiples of n: n, 2n, 3n…","What is a multiple of 5 ending in?","0 or 5."],
+["Fractions","A fraction shows equal parts of a whole. Top = parts taken, bottom = total parts.","A pizza has 8 slices. Eating 3 slices means 3/8 is eaten.",[q("Which equals 1/2?",["2/4","1/3","2/3"],0,"2/4 simplifies to 1/2."),q("Which is bigger?",["1/4","3/4","Same"],1,"Same bottom, so bigger top is bigger.")],"Equal parts only!","What does the bottom number tell?","How many equal parts the whole has."],
+["Decimals","Decimals use a point to show parts of a whole. 0.5 means 5 tenths, the same as 1/2.","₹2.50 is 2 rupees and 50 paise.",[q("0.5 is the same as…",["1/2","1/5","5"],0,"5 tenths = 1/2."),q("0.7 + 0.2 = ?",["0.9","0.72","9"],0,"7 tenths + 2 tenths = 9 tenths.")],"Line up decimal points","What does the point separate?","Whole numbers from parts."],
+["Shapes, Patterns, and Nets","A net is a flat pattern that folds into a 3D shape.","A cube net is 6 squares joined in a cross-like shape.",[q("Faces on a cube?",["4","6","8"],1,"A cube has 6 square faces."),q("Edges on a cuboid?",["8","10","12"],2,"A cuboid has 12 edges.")],"Cube: 6 faces, 12 edges, 8 corners","Net means…?","A flat pattern that folds into a solid."],
+["Measurement","1 km = 1000 m, 1 m = 100 cm, 1 kg = 1000 g, 1 L = 1000 mL.","2 kg 300 g = 2000 g + 300 g = 2300 g.",[q("2 km in metres?",["20","200","2,000"],2,"2 × 1000."),q("3 kg in grams?",["300","3,000","30"],1,"3 × 1000.")],"Bigger unit to smaller: multiply","How many mL in 1 L?","1000 mL."],
+["Perimeter and Area","Perimeter is the distance around. Area is the space inside. Rectangle area = length × breadth.","A 6 cm by 4 cm rectangle: perimeter = 6+4+6+4 = 20 cm, area = 24 sq cm.",[q("Perimeter of 6 by 4 rectangle?",["10","20","24"],1,"Add all four sides."),q("Area of 6 by 4 rectangle?",["24","20","10"],0,"6 × 4 = 24.")],"Area = l × b; Perimeter = 2(l + b)","Which one is measured in square units?","Area."],
+["Time","1 hour = 60 minutes. On the 24-hour clock, 3 pm is 15:00.","2 h 30 min = 120 + 30 = 150 minutes.",[q("2 h 30 min in minutes?",["130","150","230"],1,"120 + 30."),q("18:00 is…?",["6 pm","8 pm","6 am"],0,"18 − 12 = 6 pm.")],"Add 12 to pm hours for 24-hour time","How many minutes in half an hour?","30."],
+["Data","Data is collected facts. Tally marks count in fives. Bar graphs compare amounts.","|||| with a slash across = 5.",[q("A tally of |||| with a cross-line shows…",["4","5","6"],1,"The slash makes five."),q("In a bar graph the tallest bar means…",["Least","Most","Zero"],1,"Taller = bigger amount.")],"Tally in groups of 5","What do bar graphs help us do?","Compare amounts quickly."]];
+// Provisional sections: NOT from the school textbook until it is uploaded.
+const P={
+Science:[["Living Things, Matter and Energy (provisional)",[q("Which part of a plant absorbs water?",["Roots","Flower","Fruit"],0,"Roots absorb water from the soil."),q("Which state of matter has a fixed shape?",["Solid","Liquid","Gas"],0,"A solid has a fixed shape."),q("Which source gives Earth most of its energy?",["Sun","Moon","Stars"],0,"The Sun is Earth's main source of energy.")]]],
+'Indian SST':[["India: Geography, History and Civics (provisional)",[q("What is the capital of India?",["Mumbai","New Delhi","Kolkata"],1,"New Delhi is the capital of India."),q("Which is the largest state in India by area?",["Rajasthan","Goa","Kerala"],0,"Rajasthan is the largest Indian state by area."),q("Who was known as the Father of the Nation in India?",["Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel"],0,"Mahatma Gandhi is widely known as the Father of the Nation.")]]],
+'Moral, Social & Cultural Studies':[["Good Values, Community and Indian Culture (provisional)",[q("What should you do when someone is speaking?",["Interrupt them","Listen respectfully","Ignore them"],1,"Listening respectfully shows care and good manners."),q("Which action helps keep public places clean?",["Throwing litter","Using a dustbin","Writing on walls"],1,"Use a dustbin and help keep shared spaces clean."),q("What is a good way to respect different cultures?",["Make fun of traditions","Learn with curiosity and kindness","Say only your way is right"],1,"Respect means being kind and open to differences.")]]],
+Arabic:[["Arabic Foundations: Letters, Sounds and Greetings (Dubai Arabic B practice)",[q("What does مرحباً mean?",["Hello","Goodbye","Thank you"],0,"مرحباً means hello."),q("Choose the Arabic word for ‘book’.",["قلم","كتاب","باب"],1,"كتاب means book."),q("What does شكراً mean?",["Please","Sorry","Thank you"],2,"شكراً means thank you.")]]],
+English:[["Nouns, Verbs and Synonyms (provisional)",[q("Which is a noun?",["run","happy","tiger"],2,"A noun names a person, animal, place or thing."),q("Synonym of ‘big’?",["large","tiny","thin"],0,"Large means big."),q("She ___ to school.",["go","goes","going"],1,"She goes.")]]],
+EVS:[["Plants, Water and Air (provisional)",[q("Plants make food in their…",["roots","leaves","stem"],1,"Leaves make food using sunlight."),q("We breathe in…",["oxygen","smoke","dust"],0,"Oxygen keeps us alive."),q("Water evaporates when it is…",["heated","frozen","still"],0,"Heat turns water into vapour.")]]],
+French:[["Greetings, Colours and Numbers (provisional)",[q("‘Bonjour’ means…",["Goodbye","Hello","Thanks"],1,"Bonjour means hello."),q("‘Rouge’ is which colour?",["Red","Blue","Green"],0,"Rouge means red."),q("‘Trois’ is the number…",["2","3","4"],1,"Un, deux, trois means 1, 2, 3.")]]],
+GK:[["India and the World (provisional)",[q("Capital of India?",["Mumbai","New Delhi","Chennai"],1,"New Delhi."),q("Largest planet?",["Earth","Mars","Jupiter"],2,"Jupiter."),q("National animal of India?",["Tiger","Lion","Elephant"],0,"The Bengal tiger.")]]],
+Reasoning:[["Patterns and Odd One Out (provisional)",[q("2, 4, 6, __",["7","8","9"],1,"Add 2 each time."),q("Odd one out?",["Apple","Banana","Carrot"],2,"Carrot is a vegetable."),q("5, 10, 15, __",["20","25","18"],0,"Add 5 each time.")]]]};
+const CH=s=>s=='Maths'?M.map(c=>({n:c[0],qs:c[3]})):P[s].map(c=>({n:c[0],qs:c[1]}));
+
+// CBSE Grade 4 skill coverage: original practice questions, organised by broad learning outcomes.
+// School chapter order and selected textbooks vary; use the school's booklist/contents pages for exact mapping.
+const CBSE_GRADE4_UNITS = {
+ English: [
+  ["Reading comprehension",[
+   q("A story says the child returned the lost wallet. Which quality does this show?",["Honesty","Carelessness","Impatience"],0,"Returning something that is not yours shows honesty."),
+   q("What should you identify first when reading an informational passage?",["Its main idea","The page colour","The longest word"],0,"The main idea tells what the passage is mostly about."),
+   q("A text gives steps to plant a seed. What kind of text is it?",["Instructions","A poem","A conversation"],0,"Instructions explain how to do something.")
+  ]],
+  ["Grammar: sentences and parts of speech",[
+   q("Which sentence is punctuated correctly?",["where are you.","Where are you?","Where are you"],1,"A question begins with a capital letter and ends with a question mark."),
+   q("Choose the adjective: 'The bright star twinkled.'",["star","bright","twinkled"],1,"Bright describes the star."),
+   q("Choose the correct pronoun: 'Riya and I are friends. ___ play together.'",["We","They","She"],0,"We replaces Riya and I.")
+  ]],
+  ["Verbs, tenses and agreement",[
+   q("Yesterday, we ___ to the library.",["go","went","going"],1,"Yesterday signals the past tense: went."),
+   q("Choose the correct verb: 'The birds ___ in the tree.'",["sings","sing","singing"],1,"Plural subject birds takes sing."),
+   q("Which is a future-tense sentence?",["I will visit Abu Dhabi.","I visited Abu Dhabi.","I visit Abu Dhabi every week."],0,"Will visit describes a future action.")
+  ]],
+  ["Vocabulary, spelling and writing",[
+   q("Which word is the opposite of 'generous'?",["Kind","Selfish","Helpful"],1,"Selfish is an antonym of generous."),
+   q("Choose the correctly spelt word.",["Beautifull","Beautiful","Beutiful"],1,"Beautiful is the correct spelling."),
+   q("Which is the best opening for a friendly letter?",["Dear Maya,","Yours faithfully,","The End"],0,"A friendly letter often begins with Dear and the person's name.")
+  ]]
+ ],
+ Science: [
+  ["Plants and their life processes",[
+   q("Which part of a plant usually makes food?",["Leaves","Roots","Flower petals"],0,"Leaves use sunlight, water and carbon dioxide to make food."),
+   q("What is the main job of roots?",["Absorb water and anchor the plant","Make seeds","Attract birds"],0,"Roots absorb water and help hold the plant in soil."),
+   q("Which part can grow into a new plant?",["Seed","Petal","Thorn"],0,"A seed can germinate and grow into a new plant.")
+  ]],
+  ["Animals, habitats and adaptations",[
+   q("A camel's broad feet help it to…",["walk on sand","climb trees","swim quickly"],0,"Broad feet help spread its weight on soft sand."),
+   q("Which animal is a herbivore?",["Cow","Tiger","Eagle"],0,"A cow mainly eats plants."),
+   q("A habitat is…",["the natural home of an organism","an animal's food only","a type of weather"],0,"A habitat provides food, water, shelter and space.")
+  ]],
+  ["Human body, health and hygiene",[
+   q("Which habit helps prevent the spread of germs?",["Wash hands with soap","Share used tissues","Skip bathing"],0,"Handwashing removes many germs."),
+   q("Which organ helps us breathe?",["Lungs","Stomach","Kidneys"],0,"The lungs take oxygen into the body."),
+   q("A balanced diet includes…",["different kinds of nutritious foods","only sweets","only rice"],0,"The body needs a variety of nutrients.")
+  ]],
+  ["Materials, matter and changes",[
+   q("Which material is usually transparent?",["Clear glass","Wood","Cardboard"],0,"Clear glass lets light pass through so we can see through it."),
+   q("What happens to ice when it is warmed?",["It melts into water","It becomes sand","It disappears without changing"],0,"Melting changes solid ice into liquid water."),
+   q("Which object is attracted to a magnet?",["Iron nail","Plastic ruler","Paper cup"],0,"Iron is a magnetic material.")
+  ]],
+  ["Light, sound, force and energy",[
+   q("Which is a natural source of light?",["Sun","Mirror","Book"],0,"The Sun produces its own light."),
+   q("Sound is produced by…",["vibrations","shadows","still objects only"],0,"Vibrating objects produce sound."),
+   q("Pushing a trolley is an example of…",["force","evaporation","reflection"],0,"A push or pull is a force.")
+  ]]
+ ],
+ EVS: [
+  ["Family, community and occupations",[
+   q("People in a community depend on one another because…",["they share services and responsibilities","everyone does exactly the same job","communities need no rules"],0,"Communities work through cooperation and shared services."),
+   q("Which worker helps keep roads safe?",["Traffic police officer","Baker","Tailor"],0,"Traffic police help manage road safety."),
+   q("A family tree can show…",["family relationships","daily temperature","types of soil"],0,"A family tree represents relationships across generations.")
+  ]],
+  ["Food, water and shelter",[
+   q("Which action helps save water at home?",["Turn off the tap while brushing","Keep taps running","Wash one cup under a running hose"],0,"Turning off taps when not needed saves water."),
+   q("Why should food be stored safely?",["To reduce spoilage and contamination","To change its colour","To make it heavier"],0,"Safe storage helps keep food clean and fresh."),
+   q("A house in a very cold region may have…",["thick walls and insulation","only open walls","no roof"],0,"Insulation helps keep warmth inside.")
+  ]],
+  ["Plants, animals and local environment",[
+   q("Which is a renewable natural resource?",["Sunlight","Coal","Petroleum"],0,"Sunlight is naturally replenished."),
+   q("What is one way to protect local wildlife?",["Keep habitats clean","Disturb nests","Feed wild animals plastic"],0,"Clean habitats support wildlife."),
+   q("Composting changes kitchen plant waste into…",["nutrient-rich manure","plastic","metal"],0,"Compost can enrich soil.")
+  ]],
+  ["Maps, directions and transport",[
+   q("On most maps, the top usually shows…",["North","South","East"],0,"Maps commonly place north at the top unless a compass indicates otherwise."),
+   q("Which is a public means of transport in Dubai?",["Metro","Private bedroom","Bicycle helmet"],0,"Dubai Metro is public transport."),
+   q("A map key explains…",["the symbols on a map","the story ending","the weather tomorrow"],0,"A key or legend explains map symbols.")
+  ]],
+  ["Safety, communication and responsible choices",[
+   q("Before crossing a road, you should…",["use a safe crossing and look both ways","run between parked cars","look only at your phone"],0,"Use designated crossings and check traffic carefully."),
+   q("Which is a responsible digital habit?",["Ask a trusted adult before sharing personal information","Share your password","Click every unknown link"],0,"Keep personal information and passwords private."),
+   q("Why do people use emergency services?",["To get help in urgent situations","To order toys","To play games"],0,"Emergency services respond to urgent safety and health needs.")
+  ]]
+ ],
+ 'Indian SST': [
+  ["India: location, states and physical features",[
+   q("Which ocean lies to the south of India?",["Indian Ocean","Arctic Ocean","Atlantic Ocean"],0,"The Indian Ocean lies south of India."),
+   q("Which mountain range forms a high northern boundary of India?",["Himalayas","Aravalli only","Western Ghats"],0,"The Himalayas lie along much of India's northern boundary."),
+   q("New Delhi is the…",["capital of India","capital of Kerala","largest ocean"],0,"New Delhi is India's capital.")
+  ]],
+  ["Landforms, rivers and climate",[
+   q("A wide flat area of land is called a…",["plain","valley only","island"],0,"A plain is a large area of relatively level land."),
+   q("Why are rivers important?",["They provide water and support farming","They create deserts everywhere","They stop all travel"],0,"Rivers support people, farms, plants and animals."),
+   q("The monsoon brings much of India's…",["seasonal rainfall","snow all year","earthquakes"],0,"Monsoon winds bring seasonal rainfall to many parts of India.")
+  ]],
+  ["Culture, heritage and festivals",[
+   q("India is known for…",["many languages and cultural traditions","only one food","one climate everywhere"],0,"India has diverse languages, foods, arts and traditions."),
+   q("A historical monument should be…",["protected and respected","scribbled on","damaged for fun"],0,"Heritage sites are part of shared history."),
+   q("Which is a classical Indian dance form?",["Bharatanatyam","Salsa","Waltz"],0,"Bharatanatyam is a classical dance form from India.")
+  ]],
+  ["Citizenship, rules and public services",[
+   q("Why do communities need rules?",["To help people live and work safely together","To stop all cooperation","To make roads confusing"],0,"Rules support safety, fairness and shared responsibility."),
+   q("Which is a public service?",["A public library","A private toy collection","A personal diary"],0,"Public libraries provide shared learning resources."),
+   q("A responsible citizen should…",["respect others and care for shared spaces","damage public property","ignore safety rules"],0,"Citizens help their communities through responsible actions.")
+  ]]
+ ],
+ 'Moral, Social & Cultural Studies': [
+  ["Respect, empathy and inclusion",[
+   q("A classmate is left out of a game. What is a kind response?",["Invite them to join","Laugh at them","Hide the ball"],0,"Including others shows empathy and respect."),
+   q("People have different opinions. What should we do?",["Listen respectfully","Shout over everyone","Stop being friends"],0,"Respectful listening helps people understand each other."),
+   q("If you hurt someone's feelings, you should…",["apologise sincerely","blame someone else","pretend it did not happen"],0,"A sincere apology accepts responsibility.")
+  ]],
+  ["Responsibility and citizenship",[
+   q("Which is a responsible classroom action?",["Return shared materials after use","Leave mess for others","Break classroom items"],0,"Taking care of shared resources is responsible."),
+   q("What does fairness mean?",["Treating people justly","Always choosing your friend","Ignoring agreed rules"],0,"Fairness means acting justly and considering others."),
+   q("Why should we follow safety rules?",["To reduce risk of harm","To make accidents more likely","Only to win prizes"],0,"Safety rules help protect everyone.")
+  ]],
+  ["UAE and Indian cultural awareness",[
+   q("Which UAE value is shown by welcoming guests kindly?",["Hospitality","Wastefulness","Rudeness"],0,"Hospitality means welcoming and caring for guests."),
+   q("What is a respectful way to learn about another culture?",["Ask politely and listen","Make fun of it","Assume everyone is the same"],0,"Curiosity and respect help us learn from cultural differences."),
+   q("India and the UAE both have…",["diverse communities and traditions","only one language","the same national day"],0,"Both countries include diverse communities and cultural traditions.")
+  ]]
+ ],
+ GK: [
+  ["World geography and landmarks",[
+   q("Which is the largest ocean on Earth?",["Pacific Ocean","Indian Ocean","Arctic Ocean"],0,"The Pacific is the largest ocean."),
+   q("The Eiffel Tower is in…",["Paris","Dubai","New Delhi"],0,"The Eiffel Tower is a landmark in Paris."),
+   q("Which continent is India in?",["Asia","Europe","South America"],0,"India is in Asia.")
+  ]],
+  ["Environment, inventions and discoveries",[
+   q("Which invention helps us see very tiny objects?",["Microscope","Telescope","Compass"],0,"A microscope magnifies tiny objects."),
+   q("Which is a clean energy source?",["Solar energy","Coal","Diesel"],0,"Solar energy comes from sunlight."),
+   q("Who studies weather?",["Meteorologist","Dentist","Architect"],0,"Meteorologists study the atmosphere and weather.")
+  ]],
+  ["Science and everyday knowledge",[
+   q("How many sides does a hexagon have?",["6","5","8"],0,"A hexagon has six sides."),
+   q("Which planet is known as the Red Planet?",["Mars","Venus","Neptune"],0,"Iron-rich dust gives Mars its reddish appearance."),
+   q("Which instrument measures temperature?",["Thermometer","Ruler","Compass"],0,"A thermometer measures temperature.")
+  ]]
+ ],
+ Reasoning: [
+  ["Number and shape patterns",[
+   q("Complete the pattern: 3, 6, 9, 12, __",["15","14","18"],0,"Add 3 each time."),
+   q("Which shape has no straight sides?",["Circle","Triangle","Rectangle"],0,"A circle has a curved boundary and no straight sides."),
+   q("Complete: 2, 4, 8, 16, __",["32","24","20"],0,"Each number is doubled.")
+  ]],
+  ["Classification and odd one out",[
+   q("Odd one out: square, triangle, circle, mango.",["Mango","Square","Triangle"],0,"Mango is a fruit; the others are shapes."),
+   q("Which does not belong: January, March, Monday?",["Monday","January","March"],0,"Monday is a day; the others are months."),
+   q("Which is different: 4, 9, 16, 20?",["20","4","9"],0,"4, 9 and 16 are square numbers; 20 is not.")
+  ]],
+  ["Directions, sequencing and logic",[
+   q("You face north and turn right. Which direction do you face?",["East","West","South"],0,"A right turn from north points east."),
+   q("What comes next: morning, afternoon, evening, __?",["Night","Yesterday","Noon"],0,"Night follows evening."),
+   q("If today is Tuesday, what day is two days later?",["Thursday","Wednesday","Friday"],0,"Wednesday is one day later; Thursday is two.")
+  ]]
+ ],
+ French: [
+  ["Greetings and introductions",[
+   q("What does 'Je m'appelle Lina' mean?",["My name is Lina","I am hungry","Good night"],0,"Je m'appelle means my name is."),
+   q("Which greeting means 'Good morning/Hello'?",["Bonjour","Merci","Au revoir"],0,"Bonjour is a common greeting."),
+   q("What does 'Merci' mean?",["Thank you","Please","Goodbye"],0,"Merci means thank you.")
+  ]],
+  ["Numbers, colours and classroom words",[
+   q("What number is 'quatre'?",["4","3","5"],0,"Un, deux, trois, quatre."),
+   q("What colour is 'bleu'?",["Blue","Red","Green"],0,"Bleu means blue."),
+   q("What does 'un livre' mean?",["A book","A pencil","A desk"],0,"Livre means book.")
+  ]]
+ ]
+};
+for (const [subject, units] of Object.entries(CBSE_GRADE4_UNITS)) {
+  if (P[subject]) P[subject].push(...units.map(([name, qs]) => [name, qs]));
+}
+
+const AR_LESSONS=[
+ {n:'A visit to the beautiful city',goal:'Listen to and read a short text about a city. Recognise familiar greetings and words for places around town.',words:[['شارع','street'],['مطعم','restaurant'],['فندق','hotel'],['مطار','airport'],['صيدلية','pharmacy'],['محل تجاري','shop'],['مزدحم','busy/crowded'],['أنتظر','I wait']],phrase:'أذهب إلى المطعم. الشارع مزدحم.',grammar:'Use simple place words and sentence patterns. Notice the comparative pattern أَفْعَلُ مثل أكبر (bigger) and connect ideas with و (and), ثم (then), فـ (so).',task:'Name three places in a city and write two simple sentences about a place you visit.',advanced:'Compare two places using أكبر / أصغر and write a short description using و، ثم، فـ.'},
+ {n:'A tour around my school',goal:'Understand a short description of a school and identify rooms, facilities, subjects and ordinal numbers.',words:[['مدرسة','school'],['ممر','corridor'],['مختبر','laboratory'],['ملعب','playground'],['مقصف','canteen'],['صالة رياضية','sports hall'],['مكتبة','library'],['علوم','science'],['رياضيات','mathematics'],['قبل','before'],['بعد','after']],phrase:'في مدرستي مكتبة ومختبر. أحب مادة العلوم.',grammar:'Practise numbers from 1–10, ordinal numbers, before/after (قبل / بعد), and connectors و (and), ثم (then).',task:'Make a simple school timetable and write three sentences about your favourite place or subject.',advanced:'Describe your school day in sequence and explain which subject you prefer and why.'},
+ {n:'Hospitality, invitations and messages',goal:'Understand invitations and simple personal messages. Practise accepting or politely declining an invitation.',words:[['ضيافة','hospitality'],['دعوة','invitation'],['رسالة','message/letter'],['قبول','acceptance'],['رفض','refusal'],['أحب','I like'],['أحب أن','I would like to'],['أعتذر','I apologise'],['شكراً','thank you']],phrase:'شكراً على الدعوة. أقبل الدعوة. / أعتذر، لا أستطيع الحضور.',grammar:'Use هذا / هذه, أنا أحب / أنا لا أحب, and short-vowel marks (الفتحة، الضمة، الكسرة). Notice the difference between ة and ت at the end of words.',task:'Write a short message to a friend accepting an invitation and mention one activity you would enjoy.',advanced:'Identify the sender, recipient and subject of a message; write a short invitation reply with a greeting and closing.'},
+ {n:'Around the United Arab Emirates',goal:'Read and talk about places, landmarks and features of the UAE. Recognise basic descriptive words.',words:[['الإمارات','the Emirates'],['أبوظبي','Abu Dhabi'],['دبي','Dubai'],['الشارقة','Sharjah'],['عجمان','Ajman'],['جبل','mountain'],['جزيرة','island'],['متحف','museum'],['قلعة','fort'],['بحر','sea'],['مشمس','sunny'],['ممطر','rainy']],phrase:'دبي مدينة جميلة. في الإمارات متاحف وجبال وجزر.',grammar:'Practise long vowels (ا، و، ي), tanween, descriptive adjectives and ال الشمسية / ال القمرية.',task:'Choose a UAE place, label it on a mini mind map and write two facts about it.',advanced:'Compare two UAE places and write a short paragraph expressing an opinion about a favourite landmark.'}
+];
+const FC=M.map(c=>[c[5],c[6]]).concat(M.map(c=>[c[0]+": key idea?",c[4]]),[["Noun?","Names a person, place, animal or thing"],["Adverb?","Tells how, when or where an action happens"],["Photosynthesis?","Plants make food using sunlight"],["Largest planet?","Jupiter"]].concat([['مرحباً','Hello'],['شكراً','Thank you'],['كتاب','Book'],['مدرسة','School'],['ماء','Water'],['أنا','I'],['نحن','We'],['صباح الخير','Good morning']]));
+// Extra practice questions (additional AI-written practice, not from the school textbook)
+[[0,q('Write 5,000 + 300 + 7 as a number',['5,307','5,037','5,370'],0,'5000 + 300 + 7 = 5,307.')],[1,q('A shop had 500 pens and sold 235. How many are left?',['265','275','335'],0,'500 − 235 = 265.')],[2,q('6 × 9 = ?',['54','45','63'],0,'6 × 9 = 54.')],[3,q('A box holds 6 eggs. How many boxes for 48 eggs?',['6','8','9'],1,'48 ÷ 6 = 8.')],[4,q('Which is NOT a factor of 20?',['4','5','6'],2,'20 ÷ 6 leaves a remainder.')],[5,q('Smallest multiple of 9 (not counting 0)?',['9','18','1'],0,'9 × 1 = 9.')],[6,q('What is 1/4 of 8?',['2','4','1'],0,'Split 8 into 4 equal groups: 2 each.')],[7,q('Which is the smallest?',['0.3','0.8','0.5'],0,'3 tenths is the smallest.')],[8,q('How many corners does a cube have?',['6','8','12'],1,'A cube has 8 corners.')],[9,q('1 metre = ? centimetres',['10','100','1000'],1,'1 m = 100 cm.')],[10,q('A square has sides of 5 cm. Its perimeter is…',['10 cm','20 cm','25 cm'],1,'4 × 5 = 20 cm.')],[11,q('Quarter past 4 is…',['4:15','4:45','4:30'],0,'A quarter is 15 minutes.')],[12,q('A tally chart shows 8 votes. That is…',['5 and 3 more','2 groups of 5','8 groups'],0,'8 = 5 + 3.')]].forEach(a=>M[a[0]][3].push(a[1]));
+P.Science[0][1].push(q('Which organ helps humans breathe?',['Lungs','Heart','Stomach'],0,'The lungs help us breathe.'),q('Water changes into water vapour by…',['Freezing','Evaporation','Melting'],1,'Evaporation changes liquid water into vapour.'),q('Which material is usually attracted to a magnet?',['Iron','Wood','Plastic'],0,'Iron is magnetic.'),q('Which planet do we live on?',['Mars','Earth','Venus'],1,'We live on Earth.'));
+P['Indian SST'][0][1].push(q('Which ocean lies to the south of India?',['Indian Ocean','Pacific Ocean','Arctic Ocean'],0,'The Indian Ocean is south of India.'),q('The national flag of India has how many colours in its main bands?',['Two','Three','Four'],1,'The flag has saffron, white and green bands.'),q('Which festival is widely known as the festival of lights?',['Holi','Diwali','Onam'],1,'Diwali is widely known as the festival of lights.'),q('Who leads a Gram Panchayat?',['Sarpanch','Governor','President'],0,'A Sarpanch leads a Gram Panchayat.'));
+P['Moral, Social & Cultural Studies'][0][1].push(q('If you make a mistake, what should you do?',['Blame someone','Admit it and try to correct it','Hide it'],1,'Taking responsibility helps us learn.'),q('How can you help a new student feel welcome?',['Leave them alone','Invite them to join in','Laugh at them'],1,'Including others is kind.'),q('Which is an example of teamwork?',['Working together and sharing tasks','Refusing to help','Taking all the credit'],0,'Teamwork means cooperating towards a shared goal.'),q('Why should we respect cultural festivals?',['They help us understand traditions','They are all the same','Only one culture matters'],0,'Festivals can teach us about different traditions.'));
+P.English[0][1].push(q('Plural of child?',['childs','children','childes'],1,'Child is irregular: children.'),q('Which word is an adjective? The tall boy ran.',['tall','boy','ran'],0,'Tall describes the boy.'),q('___ apple a day.',['A','An','The'],1,'Apple starts with a vowel sound, so use an.'),q('Opposite of hot?',['warm','cold','boil'],1,'Cold is the antonym.'),q('She sings sweetly. Which is the adverb?',['She','sings','sweetly'],2,'Sweetly tells how she sings.'),q('Where are you going__',['.','?','!'],1,'A question ends with ?'),q('The cat is ___ the table (below it).',['under','and','but'],0,'Under is a preposition of place.'),q('Past tense of eat?',['eated','ate','eaten'],1,'Ate is the simple past.'));
+P.EVS[0][1].push(q('Which part of a plant takes in water?',['Roots','Flower','Leaf'],0,'Roots absorb water.'),q('Which food gives protein?',['Dal','Sugar','Salt'],0,'Pulses like dal give protein.'),q('Which organ pumps blood?',['Heart','Lungs','Stomach'],0,'The heart pumps blood.'),q('Which is a renewable resource?',['Sunlight','Coal','Petrol'],0,'Sunlight never runs out.'),q('Wash hands with soap for about…',['2 seconds','20 seconds','2 minutes'],1,'20 seconds removes germs.'),q('An animal that eats only plants is a…',['herbivore','carnivore','omnivore'],0,'Herbivores eat plants.'),q('Which is a safe road rule?',['Use the zebra crossing','Run across','Cross anywhere'],0,'Use a zebra crossing and look both ways.'),q('Water falling from clouds is…',['rain','dew','fog'],0,'Rain falls from clouds.'));
+P.French[0][1].push(q('‘Merci’ means…',['Please','Thank you','Sorry'],1,'Merci means thank you.'),q('‘Bleu’ is which colour?',['Blue','Yellow','Black'],0,'Bleu means blue.'),q('‘Cinq’ is the number…',['4','5','6'],1,'Cinq means 5.'),q('‘Chat’ means…',['Dog','Cat','Bird'],1,'Chat means cat.'),q('‘Bonsoir’ is said in the…',['morning','evening','afternoon'],1,'Bonsoir means good evening.'),q('‘Au revoir’ means…',['Goodbye','Hello','Welcome'],0,'Au revoir means goodbye.'),q('‘Pomme’ is a…',['apple','book','house'],0,'Pomme means apple.'),q('‘Oui’ means…',['No','Yes','Maybe'],1,'Oui means yes.'));
+P.GK[0][1].push(q('National bird of India?',['Peacock','Parrot','Sparrow'],0,'The Indian peacock.'),q('Which planet is called the Red Planet?',['Mars','Venus','Saturn'],0,'Mars looks red.'),q('Who is called the Father of the Nation?',['Mahatma Gandhi','Nehru','Tagore'],0,'Mahatma Gandhi.'),q('Days in a leap year?',['365','366','364'],1,'A leap year has 366 days.'),q('The Taj Mahal is in which city?',['Agra','Jaipur','Delhi'],0,'Agra.'),q('Which is the largest ocean?',['Pacific','Indian','Atlantic'],0,'The Pacific Ocean.'),q('Players in a cricket team on the field?',['9','11','15'],1,'11 players.'),q('Which is the longest river flowing mostly in India?',['Ganga','Yamuna','Godavari'],0,'The Ganga.'));
+P.Reasoning[0][1].push(q('1, 4, 9, 16, __',['20','25','24'],1,'Square numbers: 5 × 5 = 25.'),q('Odd one out?',['Triangle','Ball','Circle'],1,'A ball is a 3D shape.'),q('A, C, E, __',['F','G','H'],1,'Skip one letter each time.'),q('If a star = 3, then star + star = ?',['5','6','9'],1,'3 + 3 = 6.'),q('Mon, Tue, Wed, __',['Thu','Fri','Sun'],0,'Thursday comes next.'),q('20, 18, 16, __',['15','14','12'],1,'Subtract 2 each time.'),q('Which does not belong?',['Cat','Cow','Chair'],2,'A chair is not an animal.'),q('Half of 50 is __',['20','25','30'],1,'50 ÷ 2 = 25.'));
+
+P.Arabic[0][1].push(
+ q('Which greeting means “Good morning”?',['صباح الخير','مساء الخير','تصبح على خير'],0,'صباح الخير means good morning.'),
+ q('Choose the Arabic word for “school”.',['بيت','مدرسة','حديقة'],1,'مدرسة means school.'),
+ q('What does أنا mean?',['You','He','I'],2,'أنا means I.'),
+ q('Which word means “mother”?',['أب','أم','أخ'],1,'أم means mother.'),
+ q('What is the Arabic word for “water”?',['ماء','خبز','حليب'],0,'ماء means water.'),
+ q('Which number is ثلاثة?',['2','3','4'],1,'ثلاثة means three.'),
+ q('What does إلى اللقاء mean?',['See you later','Good night','Welcome'],0,'إلى اللقاء is a way to say goodbye / see you later.'),
+ q('Choose the word for “house”.',['كتاب','قلم','بيت'],2,'بيت means house.'),
+ q('Which pronoun means “we”?',['أنا','نحن','هو'],1,'نحن means we.'),
+ q('What does من فضلك mean?',['Please','Goodbye','Good evening'],0,'من فضلك means please.')
+);
+function gb(){G={g:'blitz',pick:1};render()}
+function bs(s){let p=[];CH(s).forEach(c=>p.push(...c.qs));if(s=='Maths')p.push(genQ(),genQ());G={g:'blitz',s,Q:prep(p.sort(()=>Math.random()-.5).slice(0,10)),i:0,c:0,fb:''};render()}
+function bp(j){if(G.ans!==undefined)return;const x=G.Q[G.i];G.ans=j;if(j==x.a){G.c++;ptq(5);cnt('correct');S.stars++;G.fb='✅ Correct! '+x.x}else G.fb='❌ Not quite. '+x.x;save();render()}
+function bn(){G.i++;G.fb='';G.ans=undefined;if(G.i>=G.Q.length){addMin(3);cnt('games');pts(10+(G.c>=8?20:0))}render()}
+const D0={name:"Dakshina Hari",hist:[],activity:[],stars:0,wrong:[],plan:{Maths:15,English:10,Science:15,'Indian SST':10,'Moral, Social & Cultural Studies':10,Arabic:10,EVS:10,French:5,Revision:10},tick:{},mins:{},exam:"",pin:"1234",extra:""};
+let S;try{S=Object.assign({},D0,JSON.parse(localStorage.getItem("ssb")||"{}"))}catch(e){S=Object.assign({},D0)}
+if(!S.name||S.name==="Star Learner")S.name="Dakshina Hari";
+if(S.plan&&S.plan.Hindi!==undefined){S.plan={...S.plan,French:S.plan.Hindi};delete S.plan.Hindi;S.hist=S.hist.filter(h=>h.s!='Hindi')}
+const save=()=>{
+  try{localStorage.setItem("ssb",JSON.stringify(S))}catch(e){}
+  if(cloudUser && cloudReady){
+    clearTimeout(cloudWriteTimer);
+    cloudWriteTimer=setTimeout(async()=>{
+      try{
+        const progress={...S}; delete progress.pin; // Never upload the local demo PIN.
+        await fbDb.collection('users').doc(cloudUser.uid).collection('progress').doc('main').set({progress,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        cloudStatus='Synced just now';
+        const el=document.getElementById('cloud-status'); if(el)el.textContent=cloudStatus;
+      }catch(e){cloudStatus='Sync failed: '+(e.message||'Check Firestore rules');const el=document.getElementById('cloud-status');if(el)el.textContent=cloudStatus;}
+    },700);
+  }
+};
+function cloudPanel(){
+  const email=cloudUser?`Signed in as <b>${cloudUser.email||'parent account'}</b>`:'Sign in or create a parent account to sync progress across devices.';
+  return `<div class="card"><h3>☁️ Parent account & cloud sync</h3><p>${email}</p><p id="cloud-status" role="status">${cloudStatus}</p>${cloudUser?`<button class="alt" onclick="parentSignOut()">Sign out</button>`:`<label>Email<br><input id="parent-email" type="email" autocomplete="email" placeholder="Parent email" style="width:100%"></label><label style="display:block;margin-top:8px">Password<br><input id="parent-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" style="width:100%"></label><button onclick="parentSignIn()">Sign in</button><button class="alt" onclick="parentRegister()">Create parent account</button>`}<p class="warn">Cloud progress is private to the signed-in account when Firestore rules are configured correctly. Keep your parent password private.</p></div>`;
+}
+function parentCredentials(){const email=(document.getElementById('parent-email')?.value||'').trim();const password=document.getElementById('parent-password')?.value||'';if(!email||password.length<6){alert('Enter a valid email and a password with at least 6 characters.');return null;}return {email,password};}
+async function parentRegister(){const c=parentCredentials();if(!c)return;try{await fbAuth.createUserWithEmailAndPassword(c.email,c.password);}catch(e){alert('Could not create account: '+e.message);}}
+async function parentSignIn(){const c=parentCredentials();if(!c)return;try{await fbAuth.signInWithEmailAndPassword(c.email,c.password);}catch(e){alert('Could not sign in: '+e.message);}}
+async function parentSignOut(){try{await fbAuth.signOut();}catch(e){alert('Sign-out failed: '+e.message);}}
+fbAuth.onAuthStateChanged(async user=>{
+  cloudUser=user; cloudReady=false;
+  if(!user){cloudStatus='Not signed in — progress stays on this device.';render();return;}
+  cloudStatus='Connecting to cloud…';render();
+  try{
+    const ref=fbDb.collection('users').doc(user.uid).collection('progress').doc('main');
+    const snap=await ref.get();
+    if(snap.exists && snap.data().progress){
+      const useCloud=confirm('Cloud progress already exists for this parent account. Select OK to load cloud progress onto this device. Select Cancel to keep this device’s progress and upload it to the cloud.');
+      if(useCloud){S=Object.assign({},D0,snap.data().progress);try{localStorage.setItem('ssb',JSON.stringify(S))}catch(e){}}
+      else {const progress={...S};delete progress.pin;await ref.set({progress,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    }else{
+      const progress={...S};delete progress.pin;await ref.set({progress,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    }
+    cloudReady=true;cloudStatus='Cloud sync is active';
+  }catch(e){cloudStatus='Cloud connection failed: '+e.message;}
+  render();
+});
+function logActivity(type,detail,points=0){S.activity=S.activity||[];S.activity.unshift({at:new Date().toISOString(),type,detail,points});S.activity=S.activity.slice(0,150);save()}
+function exportProgress(){const blob=new Blob([JSON.stringify({app:"Dakshina Adventure Academy",version:2,exportedAt:new Date().toISOString(),progress:S},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Dakshina-Study-Progress.json";a.click();URL.revokeObjectURL(a.href);toast("Progress backup downloaded")}
+function importProgress(input){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const x=d.progress||d;if(!x||!Array.isArray(x.hist)||typeof x!=="object")throw Error("Invalid backup");if(!confirm("Replace progress on this device with the selected backup?"))return;S=Object.assign({},D0,x);save();logActivity("Backup restored","Progress imported from another device");alert("Progress restored. This device now has the imported progress.");render()}catch(e){alert("Could not read that progress backup. Please choose a valid Dakshina backup.")}};r.readAsText(f);input.value=""}
+const today=()=>new Date().toISOString().slice(0,10);
+let V="home",st={},qz=null,parentOK=false,chat=[],fi=0,fl=false;
+const $=h=>h;const col=s=>`var(${(SUBJ[s]||['','--pri'])[1]})`;
+const pct=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const subjPct=s=>pct(S.hist.filter(h=>h.s==s).map(h=>h.p));
+const streak=()=>{let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.mins[k]||S.hist.some(h=>h.d==k)){n++;d.setDate(d.getDate()-1)}else if(n==0&&k==today()){d.setDate(d.getDate()-1)}else break}return n};
+const mins=k=>S.mins[k]||0;
+function go(v,o){clearInterval(G.iv);G={};V=v;st=o||{};parentOK=v=='parent'?parentOK:false;render();scrollTo(0,0)}
+function addMin(n){S.mins[today()]=mins(today())+n;save()}
+function bar(p,c){return `<div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%;--c:${c||'var(--pri)'}"></i></div>`}
+function rnd(n){return Math.floor(Math.random()*n)}
+function genQ(){const a=10+rnd(80),b=2+rnd(9),k=rnd(3);if(k==0)return q(`${a} + ${a+b*3} = ?`,sh([2*a+b*3,2*a+b*3+10,2*a+b*3-1]),0,`Add ones then tens: ${a} + ${a+b*3} = ${2*a+b*3}.`,1);if(k==1)return q(`${b} × ${b+3} = ?`,sh([b*(b+3),b*(b+3)+b,b*(b+3)-b]),0,`${b} × ${b+3} = ${b*(b+3)}.`,1);return q(`${b*7} ÷ 7 = ?`,sh([b,b+1,b-1]),0,`7 × ${b} = ${b*7}.`,1)}
+function sh(a){return a}
+function prep(Q){return Q.map(x=>{const t=x.o[x.a],o=x.o.map(String).sort(()=>Math.random()-.5);return{t:x.t,o,a:o.indexOf(String(t)),x:x.x}})}
+function startQuiz(s,ci,label){let pool=[];let list=CH(s);if(ci=='all')list.forEach(c=>pool.push(...c.qs));else pool=[...list[ci].qs];if(s=='Maths')pool.push(genQ(),genQ(),genQ());if(label=='Revision'){pool=S.wrong.slice(-10)}
+if(!pool.length){alert("No mistakes saved yet. Take a quiz first!");return}
+qz={s,label:label||(ci=='all'?s+" mixed":list[ci].n),Q:prep(pool.sort(()=>Math.random()-.5).slice(0,10)),i:0,ans:[],done:false};go('quiz')}
+function nav(){const t=[["home","🏠","Home"],["learn","📚","Learn"],["quiz","📝","Quiz"],["tutor","🦉","Tutor"],["cards","🃏","Cards"],["games","🎮","Games"],["plan","📅","Plan"],["parent","👪","Parents"]];document.getElementById('nav').innerHTML=t.map(x=>`<button class="${V==x[0]?'on':''}" onclick="go('${x[0]}')" aria-label="${x[2]}"><span>${x[1]}</span>${x[2]}</button>`).join('')}
+function render(){nav();const A=document.getElementById('app');A.innerHTML=({home,learn,quiz,tutor,cards,games,plan,parent})[V]();}
+const done=()=>Object.keys(S.done||{}).length;
+
+const AVATARS=['🦄','🐼','🐯','🐬','🦋','🐉'];
+const worlds=[
+ ['🔢','Number Kingdom','Maths','Master numbers, patterns and puzzles'],
+ ['📚','Story Forest','English','Explore words, stories and grammar'],
+ ['🔬','Science Lab','Science','Investigate living things, materials and energy'],
+ ['🇮🇳','India Explorer','Indian SST','Discover Indian geography, history and civics'],
+ ['🤝','Kindness Kingdom','Moral, Social & Cultural Studies','Practise values, citizenship and cultural understanding'],
+ ['🕌','Arabic Oasis','Arabic','Build Arabic vocabulary, reading and simple writing'],
+ ['🌿','Green Planet','EVS','Discover nature and the world'],
+ ['🥐','Paris Adventure','French','Collect words in French'],
+ ['🌍','Wonder World','GK','Travel through amazing facts'],
+ ['🧩','Puzzle Galaxy','Reasoning','Train your clever-thinking powers']
+];
+function avatar(){return S.avatar||'🦄'}
+function adventureScore(){return (S.pts||0)}
+function openWorlds(){return Math.min(worlds.length,1+Math.floor(adventureScore()/100))}
+function dailyChest(){
+ const k=today();
+ if(S.chest===k){toast('Your daily treasure is already collected! ⭐');return}
+ S.chest=k;S.stars=(S.stars||0)+3;pts(15);logActivity('Treasure chest','Collected daily reward: 3 stars + 15 points',15);save();render();
+}
+function startQuest(){
+ const subjects=Object.keys(SUBJ);
+ let pool=[];
+ subjects.forEach(s=>CH(s).forEach(c=>pool.push(...c.qs)));
+ if(!pool.length)return;
+ G={g:'quest',Q:prep(pool.sort(()=>Math.random()-.5).slice(0,5)),i:0,hearts:3,score:0,combo:0,ans:undefined,fb:''};
+ render();
+}
+function questAnswer(j){
+ if(G.ans!==undefined)return;
+ const x=G.Q[G.i];G.ans=j;
+ if(j===x.a){G.score++;G.combo++;G.fb='✨ Correct! '+x.x}
+ else{G.hearts--;G.combo=0;G.fb='💡 '+x.x}
+ render();
+}
+function questNext(){
+ G.i++;G.ans=undefined;G.fb='';
+ if(G.i>=G.Q.length||G.hearts<=0){
+   const won=G.score>=4;
+   G.over=1;
+   if(won){pts(40);S.stars=(S.stars||0)+5;cnt('games');addMin(4)}
+   else{pts(10);cnt('games')}
+   save();
+ }
+ render();
+}
+
+function home(){const next=M.findIndex((c,i)=>!(S.done||{})[i]);const t=today(),pm=Math.min(100,Math.round(mins(t)/70*100));const badges=[[S.stars>=10,"⭐ 10 stars"],[streak()>=3,"🔥 3-day streak"],[done()>=3,"📘 3 chapters"],[(S.pts||0)>=100,"💎 100 points"],[allQ(),"🗺️ Quest Master"],[S.hist.some(h=>h.p>=90),"🏆 90% quiz"]];
+return `<div class="card hero"><div class=sparkle>✨ ⭐ ✨</div><h1>Welcome, ${S.name}! ${avatar()}</h1><p>Your learning adventure is waiting. Every answer brings you closer to becoming a Super Scholar!</p><span class=reward>🏅 Level ${Math.floor((S.pts||0)/100)+1}</span><span class=reward>💎 ${S.pts||0} points</span></div>
+<div class=card mission><h3>🎁 Daily treasure chest</h3><p>Collect your daily treasure and get <b>3 stars + 15 points</b>.</p><button class="bigbtn pulse" onclick="dailyChest()" ${S.chest===t?'disabled':''}>${S.chest===t?'✅ Treasure collected':'🎁 Open my treasure chest'}</button></div>
+<div class=grid><div class=card><h3>🔥 Streak</h3><b style="font-size:30px">${streak()} days</b></div><div class=card><h3>⭐ Stars</h3><b style="font-size:30px">${S.stars||0}</b></div><div class=card><h3>📘 Maths chapters</h3><b style="font-size:30px">${done()}/13</b>${bar(Math.round(done()/13*100),'var(--m)')}</div><div class=card><h3>🎯 Today’s target</h3>${mins(t)} of 70 min${bar(pm,'var(--s)')}</div></div>
+<div class=card><h3>🧑‍🎤 Choose your adventure buddy</h3><p>Pick a character to join you on your missions!</p>${AVATARS.map(a=>`<button class=alt style="font-size:26px;border-color:${avatar()==a?'var(--pri)':'var(--line)'}" onclick="S.avatar='${a}';save();render()">${a}</button>`).join('')}</div>
+<div class=card><h2>🗺️ Explore your learning worlds</h2><p>Earn points to unlock new worlds. Keep exploring!</p><div class=grid>${worlds.map((w,i)=>`<div class="world ${i>=openWorlds()?'locked':''}"><div class=emoji>${i<openWorlds()?w[0]:'🔒'}</div><b>${w[1]}</b><p><small>${i<openWorlds()?w[3]:'Unlock at '+(i*100)+' points'}</small></p>${i<openWorlds()?`<button onclick="go('learn',{s:'${w[2]}'})">Enter world</button>`:'<span class=tag>Locked</span>'}</div>`).join('')}</div></div>
+<div class=card><h3>🚀 Your next mission</h3>${next>=0?`<p>Maths – Chapter ${next+1}: <b>${M[next][0]}</b></p><button class=bigbtn onclick="go('lesson',{c:${next}})">Start learning mission</button>`:'<p>All 13 Maths chapters completed. You are ready for a mock exam!</p>'}</div>
+${lvl()}<div class=card><h3>🏆 Your badges</h3>${badges.map(b=>`<span class=tag style="opacity:${b[0]?1:.4}">${b[1]}</span> `).join('')}<p style="color:var(--mut)">Badges celebrate effort and consistency, not only marks.</p></div>
+<div class=card><h3>📚 Quick start</h3><div class=grid><button onclick="go('games')">🎮 Play games</button><button onclick="go('quiz')">📝 Take a quiz</button><button onclick="go('cards')">🃏 Flashcards</button><button onclick="go('tutor')">🦉 Ask the tutor</button></div></div>`}
+function learn(){const s=st.s;if(!s)return `<h1>Choose a subject</h1><div class=grid>${Object.keys(SUBJ).map(s=>`<button style="background:${col(s)};font-size:20px" onclick="go('learn',{s:'${s}'})">${SUBJ[s][0]} ${s}</button>`).join('')}</div>`;
+const l=CH(s);return `<button class=alt onclick="go('learn')">← Subjects</button><h1>${SUBJ[s][0]} ${s}</h1>${s=='Maths'?'<div class=tag>CBSE Grade 4 Maths skill units; check against school textbook</div>':s=='Arabic'?'':'<div class=warn>CBSE Grade 4 skill practice, organised by learning outcomes. Exact chapter order and coverage depend on your Dubai school’s selected textbooks and term plan.</div>'}
+${s=='Arabic'?`<div class=warn>Dubai Grade 4 Arabic as an Additional Language (Arabic B) practice. Choose the level that matches how many years Dakshina has studied Arabic: B (1st year), B+ (2nd year), D (3rd year), or D+ (4th year). Her school’s assigned level takes priority.</div><div class=card><b>Choose learning level</b><div class=grid>${[['B','1st year – foundations'],['B+','2nd year – developing'],['D','3rd year – independent'],['D+','4th year – extended']].map(x=>`<button class="${(S.arLevel||'B')==x[0]?'':'alt'}" onclick="S.arLevel='${x[0]}';save();render()">${x[0]} · ${x[1]}</button>`).join('')}</div><p>Current level: <b>${S.arLevel||'B'}</b></p></div>${AR_LESSONS.map((c,i)=>`<div class=card><h3>Lesson ${i+1}: ${c.n}</h3><p>${c.goal}</p><h4>Vocabulary</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${c.words.map(w=>`<div class=card style="margin:2px;text-align:center"><div dir=rtl lang=ar style="font-size:23px;font-weight:700">${w[0]}</div><small>${w[1]}</small></div>`).join('')}</div><div class=card style="background:var(--line)"><b>Read aloud:</b><div dir=rtl lang=ar style="font-size:23px;text-align:right">${c.phrase}</div><p><b>Language focus:</b> ${c.grammar}</p><b>Mission:</b> ${(S.arLevel||'B')=='B'?c.task:c.advanced}</div><button class=alt onclick="startQuiz('Arabic','all','Arabic Grade 4 mixed practice')">Take Arabic quiz</button></div>`).join('')}`:`${l.map((c,i)=>`<div class=card><b>${s=='Maths'?'Chapter '+(i+1)+': ':''}${c.n}</b> ${(S.done||{})[i]&&s=='Maths'?'✅':''}<br>${s=='Maths'?`<button onclick="go('lesson',{c:${i}})">Learn</button>`:''}<button class=alt onclick="startQuiz('${s}',${i})">Quiz</button></div>`).join('')}`}
+${s=='Maths'?`<button onclick="startQuiz('Maths','all')">Mixed Maths quiz</button><p style="color:var(--mut)">Textbook activities (Maths Lab, Mental Maths, STEAM Connect, Worksheets) are not built yet. They need your textbook pages.</p>`:''}`}
+function lesson(){const i=st.c,c=M[i];const tut=st.tut||'';return `<button class=alt onclick="go('learn',{s:'Maths'})">← Chapters</button><h1>Chapter ${i+1}: ${c[0]}</h1>
+<div class=card><h3>Learn</h3><p>${c[1]}</p><p><b>Worked example:</b> ${c[2]}</p><p>📌 <b>Remember:</b> ${c[4]}</p>
+<button onclick="st.tut='<b>Explain again:</b> Think of ${c[0].toLowerCase()} like everyday objects. '+M[${i}][1]+' Try drawing it on paper first.';render()">🔁 Explain Again</button>
+<button onclick="st.tut='<b>Another example:</b> '+(${i}==2?(a=>a+' × 3 = '+a*3)(2+rnd(8)):'Try it with your own numbers: '+M[${i}][2]);render()">➕ Show Another Example</button>
+<button onclick="st.tut='<b>Hint:</b> '+M[${i}][3][0].x.split(' ').slice(0,3).join(' ')+'… Try the first step yourself!';render()">💡 Give Me a Hint</button>
+<button onclick="go('tutor')">🦉 Ask My Tutor</button><div class=card style="background:var(--line)">${tut||'Tap a button for help. (Demo mode: pre-written help, not live AI.)'}</div></div>
+<div class=card><h3>Practice</h3>${c[3].map((x,k)=>`<p><b>${x.t}</b></p><div>${x.o.map((o,j)=>`<button class="opt" id="p${k}${j}" onclick="pr(${k},${j},${i})">${o}</button>`).join('')}</div><p id="px${k}"></p>`).join('')}</div>
+<button onclick="S.done=S.done||{};S.done[${i}]=S.done[${i}]||(pts(20),cnt('lesson'),1);S.stars++;addMin(10);save();go('learn',{s:'Maths'})">✅ Mark chapter complete (+1 ⭐)</button><button onclick="startQuiz('Maths',${i})">📝 Chapter quiz</button>`}
+function pr(k,j,i){const x=M[i][3][k];c=x.a==j;document.getElementById('px'+k).innerHTML=c?'✅ Correct! '+x.x:'❌ Not yet. Try again. Hint: '+x.x.split('.')[0].slice(0,18)+'…';document.getElementById('p'+k+j).classList.add(c?'ok':'bad');if(c){S.stars++;pts(2);cnt('correct');save()}}
+function quiz(){if(!qz)return `<h1>Quizzes</h1><div class=grid>${Object.keys(SUBJ).map(s=>`<button style="background:${col(s)}" onclick="startQuiz('${s}','all')">${SUBJ[s][0]} ${s} quiz</button>`).join('')}</div>
+<div class=card><h3>Revision test</h3><p>Questions you got wrong before.</p><button onclick="startQuiz('Maths','all','Revision')">Start revision test (${S.wrong.length} saved)</button></div>
+<div class=card><h3>Quiz history</h3>${S.hist.slice(-6).reverse().map(h=>`<p>${h.d} · ${h.l}: <b>${h.p}%</b></p>`).join('')||'No quizzes yet.'}</div>`;
+if(qz.done)return result();const Q=qz.Q[qz.i];const a=qz.ans[qz.i];return `<h2>${qz.label}</h2><p>Question ${qz.i+1} of ${qz.Q.length}</p>${bar(Math.round(qz.i/qz.Q.length*100))}<div class=card><h3>${Q.t}</h3>${Q.o.map((o,j)=>`<button class="opt ${a===j?'sel':''}" onclick="qz.ans[qz.i]=${j};render()">${o}</button>`).join('')}</div>
+${qz.i>0?'<button class=alt onclick="qz.i--;render()">Back</button>':''}${qz.i<qz.Q.length-1?`<button ${a===undefined?'disabled':''} onclick="qz.i++;render()">Next</button>`:`<button ${a===undefined?'disabled':''} onclick="finish()">Submit answers</button>`}<button class=alt onclick="qz=null;render()">Quit</button>`}
+function finish(){let c=0;qz.Q.forEach((x,i)=>{if(qz.ans[i]===x.a)c++;else if(!x.gen)S.wrong.push({t:x.t,o:x.o,a:x.a,x:x.x})});const p=Math.round(c/qz.Q.length*100);qz.c=c;qz.p=p;qz.done=true;S.stars+=c;pts(c*5+(p>=80?20:0));cnt('quiz');cnt('correct',c);S.wrong=S.wrong.slice(-40);S.hist.push({s:qz.s,l:qz.label,p,d:today()});logActivity('Quiz completed',qz.s+' · '+qz.label+' · '+p+'%',Math.round(c*5+(p>=80?20:0)));addMin(qz.Q.length);save();render()}
+function result(){const msg=qz.p>=90?'Amazing! Try a harder chapter next. 🏆':qz.p>=60?'Good work! A little revision will help. 👍':'Good try! Let’s revise this and try again. 💪';
+return `<h1>${qz.c}/${qz.Q.length} · ${qz.p}%</h1><p>${msg}</p>${bar(qz.p,'var(--s)')}${qz.Q.map((x,i)=>{const ok=qz.ans[i]===x.a;return `<div class=card><b>${ok?'✅':'❌'} ${x.t}</b><br>Your answer: ${x.o[qz.ans[i]]}${ok?'':'<br>Correct: <b>'+x.o[x.a]+'</b>'}<br><i>${x.x}</i></div>`}).join('')}<button onclick="qz=null;go('quiz')">Done</button><button class=alt onclick="startQuiz('${qz.s}','all')">Try again (new mix)</button>`}
+function tutor(){return `<h1>🦉 My Study Tutor</h1><div class=warn>Demo mode: simple pre-written replies, not live AI. Live AI needs a secure backend (see notes).</div><div class="card chat" id="ch">${chat.map(m=>`<p class="${m[0]}">${m[1]}</p>`).join('')||'<p class=b>Hi! Type a sum like 24 × 3, or ask about fractions, nouns, area. I give hints first.</p>'}</div><input id="ti" placeholder="Ask your tutor…" style="width:70%" onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">Ask</button><button class=alt onclick="chat.push(['b',lastAns||'Ask me a sum first!']);render()">Show answer</button>`}
+let lastAns='';
+function ask(){const v=document.getElementById('ti').value.trim();if(!v)return;chat.push(['u',v.replace(/</g,'&lt;')]);const m=v.match(/(\d+)\s*([+\-x×*\/÷])\s*(\d+)/);let r;if(m){const a=+m[1],b=+m[3],o=m[2];const f={'+':a+b,'-':a-b,'x':a*b,'×':a*b,'*':a*b,'/':b?a/b:0,'÷':b?a/b:0}[o];lastAns=`The answer is ${f}.`;r=o=='+'?`Hint: add the ones first (${a%10}+${b%10}), then the tens. What do you get? Try it, then tap “Show answer”.`:o=='-'?`Hint: start at the ones. Borrow if the top digit is smaller. Try it first!`:o=='/'||o=='÷'?`Hint: what number times ${b} gives ${a}? Try the ${b} times table.`:`Hint: split ${a} into tens and ones, multiply each by ${b}, then add.`}else if(/fraction/i.test(v))r='A fraction shows equal parts of a whole. In 3/8, 8 is the equal parts and 3 are taken. Can you draw 3/8 of a pizza?';else if(/noun/i.test(v))r='A noun names a person, place, animal or thing. Can you find the noun in “The dog runs”?';else if(/area|perimeter/i.test(v))r='Perimeter goes around the edge. Area fills the inside: length × breadth.';else r='Good question! In this demo I only know sums, fractions, nouns and area. Ask your teacher or parent for more help.';chat.push(['b',r]);render()}
+function cards(){const c=FC[fi%FC.length];return `<h1>🃏 Flashcards</h1><p>Card ${fi%FC.length+1} of ${FC.length}</p><div class="card flip" tabindex=0 role=button onclick="fl=!fl;render()" onkeydown="if(event.key=='Enter'){fl=!fl;render()}">${fl?'✅ '+c[1]:c[0]}</div><button onclick="fi=(fi+FC.length-1)%FC.length;fl=false;render()" class=alt>Previous</button><button onclick="fl=!fl;render()">Flip</button><button onclick="fi++;fl=false;render()">Next</button>
+<div class=card><h3>Revision centre</h3>${S.wrong.length?S.wrong.slice(-5).map(x=>`<p>❌ ${x.t}<br><small>${x.x}</small></p>`).join('')+'<button onclick="startQuiz(\'Maths\',\'all\',\'Revision\')">Practise my mistakes</button>':'No mistakes saved yet. Great!'}</div>`}
+function plan(){const t=today();S.tick[t]=S.tick[t]||{};const T=S.tick[t];return `<h1>📅 Today’s plan</h1>${Object.keys(S.plan).map(s=>`<div class=card><label><input type=checkbox style="width:24px;height:24px" ${T[s]?'checked':''} onchange="S.tick['${t}']['${s}']=this.checked;if(this.checked){addMin(S.plan['${s}']);pts(10);cnt('plan')}save();render()"> <b>${s}</b> · ${S.plan[s]} min</label> ${T[s]?'✅ done':'⏳ pending'}</div>`).join('')}<p>Completed: ${Object.values(T).filter(Boolean).length}/${Object.keys(S.plan).length}</p>${bar(Math.round(Object.values(T).filter(Boolean).length/5*100),'var(--s)')}<button onclick="Notification&&Notification.requestPermission&&Notification.requestPermission().then(r=>alert(r=='granted'?'Reminders allowed (browser reminders work only while the page is open).':'Reminders not allowed.'))">🔔 Enable reminders</button>`}
+function parent(){if(!parentOK)return `<h1>👪 Parent area</h1>${cloudPanel()}<div class=card><p>Enter parent PIN (demo PIN: 1234)</p><input id="pn" type=password inputmode=numeric maxlength=4 aria-label="PIN"><button onclick="if(document.getElementById('pn').value==S.pin){parentOK=true;render()}else alert('Wrong PIN')">Unlock</button><p class=warn>Parent PIN is only a local lock, not a secure online account. Use a private device and do not treat it as cloud security.</p></div>`;
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toISOString().slice(0,10)});const mx=Math.max(30,...days.map(mins));const subs=Object.keys(SUBJ);const weak=subs.filter(s=>S.hist.some(h=>h.s==s)&&subjPct(s)<60);
+return `<h1>👪 Parent dashboard</h1>${cloudPanel()}<div class=card><h3>Study minutes (last 7 days)</h3>${days.map(d=>`<div style="display:flex;gap:8px;align-items:center"><small style="width:48px">${d.slice(5)}</small><div style="flex:1">${bar(Math.round(mins(d)/mx*100))}</div><small>${mins(d)}m</small></div>`).join('')}<p>Week total: <b>${days.reduce((a,d)=>a+mins(d),0)} min</b> · Streak: ${streak()} days · Points: ${S.pts||0}</p></div>
+<div class=card><h3>Subject performance (from real quiz results)</h3>${subs.map(s=>`<p>${s}: <b>${S.hist.some(h=>h.s==s)?subjPct(s)+'%':'no quizzes yet'}</b></p>${bar(subjPct(s),col(s))}`).join('')}</div>
+<div class=card><h3>Needs attention</h3>${weak.length?weak.join(', ')+' below 60%. Suggest revision.':'Nothing flagged yet.'}</div>
+<div class=card><h3>Quiz history</h3>${S.hist.slice(-10).reverse().map(h=>`<p>${h.d} · ${h.l}: ${h.p}%</p>`).join('')||'None yet.'}</div>
+<div class=card><h3>Timetable (minutes)</h3>${Object.keys(S.plan).map(s=>`${s} <input type=number min=0 max=90 value=${S.plan[s]} style="width:70px" onchange="S.plan['${s}']=+this.value;save()"> `).join('<br>')}<h3>Exam date</h3><input type=date value="${S.exam}" onchange="S.exam=this.value;save();render()">${S.exam?`<p>${Math.max(0,Math.ceil((new Date(S.exam)-new Date())/864e5))} days to go</p>`:''}<h3>Assign extra practice</h3><select onchange="S.extra=this.value;save()"><option value="">None</option>${M.map((c,i)=>`<option ${S.extra==i+''?'selected':''} value="${i}">Ch ${i+1} ${c[0]}</option>`).join('')}</select>${S.extra!==''?`<button onclick="startQuiz('Maths',${+S.extra})">Preview assigned quiz</button>`:''}</div>
+<div class=card><h3>Arabic learning note</h3><p>Arabic practice covers Grade 4 Arabic B themes: a city visit, a school tour, hospitality/messages and the UAE. The level selector is B, B+, D or D+; confirm Dakshina’s assigned level with her Arabic teacher.</p></div><div class=card><h3>Textbook upload</h3><p class=warn>Needs a secure backend to read PDFs and photos. Not available in this prototype. Until then, share chapter lists and we can add them.</p></div>
+<div class=card><h3>🧭 Learning activity timeline</h3><p>Recent lessons, quizzes and rewards recorded by the app on this device.</p>${(S.activity||[]).slice(0,20).map(a=>`<p style="border-bottom:1px solid var(--line);padding:7px 0"><b>${new Date(a.at).toLocaleString()}</b><br>${a.type}: ${a.detail} ${a.points?`<span class=tag>+${a.points} pts</span>`:''}</p>`).join('')||'<p>No activity recorded yet. Learning activity will appear here as Dakshina uses the app.</p>'}</div>
+<div class=card><h3>🔄 Move progress between devices</h3><p><b>Manual backup/restore is available now.</b> Export the progress file from one device, then import that file on another device using the same app.</p><button onclick="exportProgress()">⬇️ Export progress backup</button><label style="display:block;margin-top:10px">Import backup from another device<br><input type=file accept="application/json,.json" onchange="importProgress(this)"></label><p class=warn>Manual backup is still available. When a parent account is signed in and Firestore rules are published, progress syncs to that account's cloud record.</p></div>
+<button class=alt onclick="if(confirm('Erase all progress on this device?')){localStorage.removeItem('ssb');location.reload()}">Reset demo data</button><button class=alt onclick="parentOK=false;go('home')">Lock</button>`}
+const LV=['Beginner','Explorer','Thinker','Problem Solver','Maths Wizard','Study Star','Super Scholar'];
+function lvl(){const p=S.pts||0,l=Math.floor(p/100);return `<div class=card><h3>🏅 Level ${l+1}: ${LV[Math.min(l,LV.length-1)]}</h3><p>${p} points · ${100-p%100} to next level</p>${bar(p%100,'var(--g)')}<button class=alt onclick="go('games')">🗺️ Daily quests</button></div>`}
+function pts(n){const o=Math.floor((S.pts||0)/100);S.pts=(S.pts||0)+n;logActivity('Reward earned','Adventure points added',n);save();toast('+'+n+' points ✨'+(Math.floor(S.pts/100)>o?' Level up! 🎉':''))}
+function ptq(n){S.pts=(S.pts||0)+n}
+function cnt(k,n){const t=today();S.cnt=S.cnt||{};S.cnt[t]=S.cnt[t]||{};S.cnt[t][k]=(S.cnt[t][k]||0)+(n||1);save()}
+function toast(m){const d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');d.style.cssText='position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#f5b400;color:#27304a;font-weight:700;padding:10px 18px;border-radius:99px;z-index:9;box-shadow:0 4px 12px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+const QS=[['games','🎮 Play 2 games',2,20],['quiz','📝 Finish a quiz',1,20],['correct','✅ Get 10 answers right',10,20],['lesson','📘 Complete a Maths lesson',1,25],['plan','📅 Tick 2 study-plan items',2,15]];
+const qc=k=>((S.cnt||{})[today()]||{})[k]||0;
+const cl=()=>(S.qd=S.qd||{},S.qd[today()]=S.qd[today()]||{});
+function allQ(){return Object.keys(S.qd||{}).some(d=>QS.every(q=>S.qd[d][q[0]]))}
+function claim(k,p){const c=cl();if(c[k])return;c[k]=1;pts(p);if(QS.every(q=>c[q[0]])){ptq(50);save();setTimeout(()=>toast('🗺️ All quests done! +50 bonus'),1000)}render()}
+function quests(){const c=cl();return `<div class=card><h3>🗺️ Today’s quests</h3>${QS.map(q=>{const n=Math.min(qc(q[0]),q[2]),ok=n>=q[2];return `<div style="margin:8px 0"><b>${q[1]}</b> (${n}/${q[2]}) · ${q[3]} pts${bar(Math.round(n/q[2]*100),'var(--s)')}${c[q[0]]?'✅ Claimed':`<button ${ok?'':'disabled'} onclick="claim('${q[0]}',${q[3]})">${ok?'Claim '+q[3]+' points!':'Keep going'}</button>`}</div>`}).join('')}<small>Finish all 5 for a +50 bonus. New quests every day.</small></div>`}
+let G={};
+function games(){const back='<button class=alt onclick="go(\'games\')">← Games</button>';
+if(!G.g)return `<h1>🎮 Fun Games</h1>${lvl()}${quests()}<h2>Play a game</h2><div class=grid><button style="background:var(--m)" onclick="gs()">⚡ Speed Sums<br><small>30 seconds</small></button><button style="background:var(--e)" onclick="gm()">🃏 Memory Match<br><small>Maths facts</small></button><button style="background:var(--pri)" onclick="gb()">🚀 Quiz Blitz<br><small>All subjects</small></button><button style="background:var(--s)" onclick="gw()">🔤 Word Scramble<br><small>Unjumble study words</small></button><button style="background:#d9902f" onclick="startQuest()">🗝️ Mystery Mission<br><small>5 questions · 3 lives</small></button></div>`;
+if(G.g=='sums'){if(G.over)return back+`<h1>Time’s up! ⏰</h1><p>Score: <b>${G.score}</b>${G.pb?' 🏅 New personal best!':''}. You earned ${Math.floor(G.score/3)} ⭐ (1 star for every 3 right).</p><button onclick="gs()">Play again</button>`;return back+`<h2>⚡ Speed Sums</h2><p>Time: <b id=tm>${G.t}</b>s · Score: ${G.score} · 🔥 Combo: ${G.combo}</p><div class=card><h1>${G.q} = ?</h1>${G.o.map((o,j)=>`<button class=opt onclick="sp(${j})">${o}</button>`).join('')}</div>`}
+if(G.g=='mem')return back+`<h2>🃏 Memory Match</h2><p>Match each sum with its answer. Moves: ${G.moves}</p>${G.won?`<div class=card><h3>🎉 You matched them all in ${G.moves} moves! +3 ⭐</h3><button onclick="gm()">Play again</button></div>`:''}<div class=grid style="grid-template-columns:repeat(3,1fr)">${G.cards.map((c,i)=>{const f=G.found.includes(i);return `<button class="opt ${f?'ok':''}" style="min-height:80px;text-align:center" onclick="mc(${i})" aria-label="Card ${i+1}">${f||G.open.includes(i)?c.t:'❓'}</button>`}).join('')}</div>`;
+if(G.g=='blitz'){if(G.pick)return back+`<h2>🚀 Quiz Blitz</h2><p>Pick a subject: 10 quick questions, +5 points for each right answer.</p><div class=grid>${Object.keys(SUBJ).map(s=>`<button style="background:${col(s)}" onclick="bs('${s}')">${SUBJ[s][0]} ${s}</button>`).join('')}</div>`;if(G.i>=G.Q.length)return back+`<h1>${G.c}/${G.Q.length} correct!</h1><p>${G.c>=8?'Brilliant! 🏆':'Good effort! Play again to improve. 💪'}</p><button onclick="bs('${G.s}')">Play again</button>`;const x=G.Q[G.i];return back+`<h2>🚀 ${G.s} Blitz</h2><p>Question ${G.i+1} of ${G.Q.length} · Score ${G.c}</p>${bar(Math.round(G.i/G.Q.length*100))}<div class=card><h3>${x.t}</h3>${x.o.map((o,j)=>`<button class="opt ${G.ans===undefined?'':j==x.a?'ok':j==G.ans?'bad':''}" onclick="bp(${j})">${o}</button>`).join('')}${G.fb?`<p>${G.fb}</p><button onclick="bn()">Next</button>`:''}</div>`}
+if(G.g=='word'){if(G.i>=5)return back+`<h1>🎉 ${G.score}/5 words!</h1><button onclick="gw()">Play again</button>`;const w=G.w[G.i];return back+`<h2>🔤 Word Scramble</h2><p>Word ${G.i+1} of 5</p><div class=card><h1 style="letter-spacing:6px">${G.sc}</h1><p>Clue: ${w[1]}</p>${G.hint?`<p>💡 It starts with <b>${w[0][0]}</b> and has ${w[0].length} letters.</p>`:''}<input id=wi aria-label="Your answer" autocomplete=off onkeydown="if(event.key=='Enter')wc()"><button onclick="wc()">Check</button><button class=alt onclick="G.hint=1;render()">💡 Hint</button><p>${G.msg}</p></div>`}if(G.g=='quest'){
+ if(G.over)return back+`<div class=card><h1>${G.hearts>0?'🏆 Mission complete!':'💫 Mission over!'}</h1><p>You answered <b>${G.score}/5</b> correctly.</p><p>${G.score>=4?'Amazing work, Dakshina! You earned 5 stars and 40 points!': 'Good try! Review the explanations and come back stronger.'}</p><button onclick="startQuest()">🔁 Try another mission</button><button class=alt onclick="go('home')">Back to home</button></div>`;
+ const x=G.Q[G.i];return back+`<h2>🗝️ Mystery Mission</h2><p>Question ${G.i+1} of 5 · Score ${G.score}/5</p><div class=health>${'❤️'.repeat(G.hearts)}${'🖤'.repeat(3-G.hearts)}</div>${bar(Math.round(G.i/5*100))}<div class=card><span class=tag>Mixed-subject challenge</span><h3>${x.t}</h3>${x.o.map((o,j)=>`<button class="opt ${G.ans===undefined?'':j===x.a?'ok':j===G.ans?'bad':''}" ${G.ans!==undefined?'disabled':''} onclick="questAnswer(${j})">${o}</button>`).join('')}${G.fb?`<p>${G.fb}</p><button onclick="questNext()">${G.i===4||G.hearts===0?'See mission result':'Next challenge'}</button>`:''}</div>`;
+ }}
+
+function sq(){const o=['+','−','×'][rnd(3)];let a=2+rnd(o=='×'?9:40),b=2+rnd(o=='×'?9:40);if(o=='−'&&b>a)[a,b]=[b,a];const r=o=='+'?a+b:o=='−'?a-b:a*b;const s=new Set([r]);while(s.size<4)s.add(Math.max(0,r+(rnd(11)-5)||r+7));G.q=a+' '+o+' '+b;G.r=r;G.o=[...s].sort(()=>Math.random()-.5)}
+function gs(){clearInterval(G.iv);G={g:'sums',t:30,score:0,combo:0};sq();G.iv=setInterval(()=>{G.t--;const e=document.getElementById('tm');if(e)e.textContent=G.t;if(G.t<=0){clearInterval(G.iv);G.over=1;S.stars+=Math.floor(G.score/3);addMin(1);cnt('games');if(G.score>(S.best||0)){S.best=G.score;G.pb=1;ptq(15)}pts(10);render()}},1000);render()}
+function sp(j){if(G.o[j]==G.r){G.score++;G.combo++;ptq(2+(G.combo%5==0?5:0));cnt('correct')}else G.combo=0;sq();render()}
+function gm(){const P=[['6 × 7','42'],['8 × 8','64'],['1/2','0.5'],['1 km','1000 m'],['Faces of a cube','6'],['3 pm','15:00']];G={g:'mem',open:[],found:[],moves:0,cards:P.flatMap((p,k)=>[{k,t:p[0]},{k,t:p[1]}]).sort(()=>Math.random()-.5)};render()}
+function mc(i){if(G.open.length>=2||G.open.includes(i)||G.found.includes(i))return;G.open.push(i);if(G.open.length==2){G.moves++;const[a,b]=G.open;if(G.cards[a].k==G.cards[b].k){G.found.push(a,b);G.open=[];if(G.found.length==12){G.won=1;S.stars+=3;addMin(3);cnt('games');pts(30)}}else setTimeout(()=>{if(G.g=='mem'){G.open=[];render()}},900)}render()}
+function scr(w){let s;do{s=w.split('').sort(()=>Math.random()-.5).join('')}while(s==w);return s}
+function gw(){const W=[['ELEPHANT','The biggest land animal'],['PLANET','Earth is one'],['NOUN','Names a person, place or thing'],['FRACTION','Part of a whole'],['PERIMETER','Distance around a shape'],['OXYGEN','We breathe it in'],['LEAVES','Plants make food here'],['DECIMAL','Has a point, like 0.5'],['TRIANGLE','Shape with 3 sides'],['VERB','An action word']];G={g:'word',w:W.sort(()=>Math.random()-.5).slice(0,5),i:0,score:0,hint:0,msg:''};G.sc=scr(G.w[0][0]);render()}
+function wc(){const v=document.getElementById('wi').value.trim().toUpperCase();if(v==G.w[G.i][0]){G.score++;S.stars++;pts(10);cnt('correct');G.i++;G.hint=0;G.msg='✅ Correct!';if(G.i<5)G.sc=scr(G.w[G.i][0]);else{addMin(3);cnt('games');setTimeout(()=>pts(G.score==5?20:5),900)}save()}else G.msg='Not yet. Try again or tap Hint!';render()}
+render();
+</script></body></html>
